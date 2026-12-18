@@ -84,7 +84,9 @@ export default function DashboardAdminPage() {
         return (
             <main className="flex min-h-screen items-center justify-center bg-slate-100">
                 <div className="rounded-3xl bg-white p-8 shadow">
-                    <div className="font-semibold text-red-600">{error}</div>
+                    <div className="font-semibold text-red-600">
+                        {error}
+                    </div>
                     <button
                         onClick={() => (window.location.href = "/")}
                         className="mt-4 rounded-xl bg-green-700 px-4 py-3 text-white"
@@ -106,8 +108,12 @@ export default function DashboardAdminPage() {
                                 🥬
                             </div>
                             <div>
-                                <div className="text-sm text-slate-400">Panel admina</div>
-                                <div className="text-lg font-bold">Hurtownia</div>
+                                <div className="text-sm text-slate-400">
+                                    Panel admina
+                                </div>
+                                <div className="text-lg font-bold">
+                                    Hurtownia
+                                </div>
                             </div>
                         </div>
 
@@ -155,6 +161,13 @@ export default function DashboardAdminPage() {
                             </button>
 
                             <button
+                                onClick={() => (window.location.href = "/dashboard/admin/raporty")}
+                                className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
+                            >
+                                Raporty
+                            </button>
+
+                            <button
                                 onClick={() => (window.location.href = "/dashboard/admin/profil")}
                                 className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
                             >
@@ -178,9 +191,11 @@ export default function DashboardAdminPage() {
                                 <p className="text-sm font-semibold uppercase tracking-wider text-green-700">
                                     Dashboard admina
                                 </p>
+
                                 <h1 className="mt-1 text-3xl font-black text-slate-900">
                                     Witaj, {data?.user.name} {data?.user.surname}
                                 </h1>
+
                                 <p className="mt-2 text-slate-500">
                                     Podsumowanie systemu, zgłoszeń i aktywności w hurtowni.
                                 </p>
@@ -197,11 +212,35 @@ export default function DashboardAdminPage() {
 
                     <section className="mx-auto max-w-7xl px-6 py-8 lg:px-10">
                         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
-                            <Stat title="Reklamacje" value={data?.stats.complaints ?? 0} icon="📦" />
-                            <Stat title="Straty" value={data?.stats.losses ?? 0} icon="📉" />
-                            <Stat title="Użytkownicy" value={data?.stats.users ?? 0} icon="👥" />
-                            <Stat title="Produkty" value={data?.stats.products ?? 0} icon="🥕" />
-                            <Stat title="Klienci" value={data?.stats.customers ?? 0} icon="🏢" />
+                            <Stat
+                                title="Reklamacje"
+                                value={data?.stats.complaints ?? 0}
+                                icon="📦"
+                            />
+
+                            <Stat
+                                title="Straty"
+                                value={data?.stats.losses ?? 0}
+                                icon="📉"
+                            />
+
+                            <Stat
+                                title="Użytkownicy"
+                                value={data?.stats.users ?? 0}
+                                icon="👥"
+                            />
+
+                            <Stat
+                                title="Produkty"
+                                value={data?.stats.products ?? 0}
+                                icon="🥕"
+                            />
+
+                            <Stat
+                                title="Klienci"
+                                value={data?.stats.customers ?? 0}
+                                icon="🏢"
+                            />
                         </div>
 
                         <div className="mt-8 rounded-3xl bg-[linear-gradient(135deg,#065f46_0%,#047857_60%,#166534_100%)] p-7 text-white shadow-xl">
@@ -243,6 +282,7 @@ export default function DashboardAdminPage() {
                                     <h2 className="text-xl font-bold text-slate-900">
                                         Ostatnie zgłoszenia w systemie
                                     </h2>
+
                                     <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
                                         {data?.recent.length ?? 0} rekordów
                                     </span>
@@ -265,9 +305,11 @@ export default function DashboardAdminPage() {
                                                     <div className="font-semibold text-slate-900">
                                                         {item.type} #{item.id} — {item.product_name}
                                                     </div>
+
                                                     <div className="mt-1 text-sm text-slate-500">
                                                         {item.date} • ilość: {item.quantity} • {item.reason}
                                                     </div>
+
                                                     <div className="mt-1 text-xs text-slate-400">
                                                         Zgłosił: {item.reported_by}
                                                     </div>
@@ -327,9 +369,11 @@ function Stat({
     return (
         <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <div className="mb-4 text-3xl">{icon}</div>
+
             <div className="text-sm font-semibold uppercase tracking-wide text-slate-500">
                 {title}
             </div>
+
             <div className="mt-3 text-4xl font-black text-slate-900">
                 {value}
             </div>
@@ -349,9 +393,15 @@ function SummaryItem({
     return (
         <div className="flex gap-3 rounded-2xl bg-slate-50 p-4">
             <div className="mt-1 text-lg">{icon}</div>
+
             <div>
-                <div className="font-medium text-slate-900">{title}</div>
-                <div className="mt-1 text-sm text-slate-500">{text}</div>
+                <div className="font-medium text-slate-900">
+                    {title}
+                </div>
+
+                <div className="mt-1 text-sm text-slate-500">
+                    {text}
+                </div>
             </div>
         </div>
     );

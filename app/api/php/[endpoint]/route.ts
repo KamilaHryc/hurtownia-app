@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const BASE_URL = "https://hurtownia-api-production.up.railway.app";
+const BASE_URL = process.env.PHP_API_URL || "http://localhost/hurtownia-api";
 
 type Context = {
     params: Promise<{ endpoint: string }>;

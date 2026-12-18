@@ -5,7 +5,7 @@ export async function GET(request: Request) {
     const cookie = request.headers.get("cookie") || "";
 
     const response = await fetch(
-      "https://hurtownia-api-production.up.railway.app/admin_dashboard.php",
+      `${process.env.PHP_API_URL || "http://localhost/hurtownia-api"}/admin_dashboard.php`,
       {
         method: "GET",
         headers: {

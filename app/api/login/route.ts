@@ -5,7 +5,7 @@ export async function POST(request: Request) {
     const body = await request.text();
 
     const response = await fetch(
-      "https://hurtownia-api-production.up.railway.app/login.php",
+      `${process.env.PHP_API_URL || "http://localhost/hurtownia-api"}/login.php`,
       {
         method: "POST",
         headers: {
