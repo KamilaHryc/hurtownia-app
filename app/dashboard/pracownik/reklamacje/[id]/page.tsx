@@ -1,4 +1,5 @@
-﻿"use client";
+﻿
+"use client";
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -26,8 +27,6 @@ export default function EmployeeComplaintDetailsPage() {
     const id = params.id as string;
 
     const [item, setItem] = useState<ComplaintDetails | null>(null);
-    const [status, setStatus] = useState("");
-    const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
     async function handleLogout() {
@@ -52,33 +51,9 @@ export default function EmployeeComplaintDetailsPage() {
             }
 
             setItem(json.item);
-            setStatus(json.item.status);
         } catch {
             setError("Błąd połączenia z backendem");
         }
-    }
-
-    async function updateStatus(e: React.FormEvent) {
-        e.preventDefault();
-        setMessage("");
-        setError("");
-
-        const res = await fetch("/api/php/employee_complaint_status.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify({ id, status }),
-        });
-
-        const json = JSON.parse((await res.text()).trim().replace(/^\uFEFF/, ""));
-
-        if (!res.ok || !json.success) {
-            setError(json.message || "Nie udało się zmienić statusu");
-            return;
-        }
-
-        setMessage("Status został zmieniony");
-        await loadDetails();
     }
 
     useEffect(() => {
@@ -101,7 +76,7 @@ export default function EmployeeComplaintDetailsPage() {
                                     Szczegóły reklamacji #{id}
                                 </h1>
                                 <p className="mt-2 text-slate-500">
-                                    Podgląd zgłoszenia i zmiana statusu.
+                                    Podgląd zgłoszenia i aktualnego statusu.
                                 </p>
                             </div>
 
@@ -116,14 +91,13 @@ export default function EmployeeComplaintDetailsPage() {
 
                     <section className="mx-auto max-w-7xl px-6 py-8 lg:px-10">
                         {error && <div className="mb-6 rounded-xl bg-red-50 p-4 text-red-700">{error}</div>}
-                        {message && <div className="mb-6 rounded-xl bg-green-50 p-4 text-green-700">{message}</div>}
 
                         {item && (
                             <div className="grid gap-6 xl:grid-cols-[1.3fr_0.7fr]">
                                 <div className="space-y-6">
                                     <Card title="Dane reklamacji">
                                         <Info label="Data" value={item.complaint_date} />
-                                        <Info label="Status" value={item.status} />
+                                        <Info label="Status" value={item.status.replace(/_/g, " ")} />
                                         <Info label="Powód" value={item.reason} />
                                         <Info label="Ilość" value={`${item.quantity} ${item.unit}`} />
                                         <Info label="Opis" value={item.description || "-"} />
@@ -146,24 +120,15 @@ export default function EmployeeComplaintDetailsPage() {
                                 </div>
 
                                 <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-                                    <h2 className="text-xl font-bold text-slate-900">Zmień status</h2>
-
-                                    <form onSubmit={updateStatus} className="mt-5 space-y-4">
-                                        <select
-                                            value={status}
-                                            onChange={(e) => setStatus(e.target.value)}
-                                            className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                        >
-                                            <option value="nowa">nowa</option>
-                                            <option value="w_trakcie">w_trakcie</option>
-                                            <option value="uznana">uznana</option>
-                                            <option value="odrzucona">odrzucona</option>
-                                        </select>
-
-                                        <button className="w-full rounded-xl bg-green-700 py-3 font-semibold text-white hover:bg-green-800">
-                                            Zapisz status
-                                        </button>
-                                    </form>
+                                    <h2 className="text-xl font-bold text-slate-900">
+                                        Aktualny status
+                                    </h2>
+                                    <p className="mt-5 font-semibold text-slate-900">
+                                        {item.status.replace(/_/g, " ")}
+                                    </p>
+                                    <p className="mt-3 text-sm text-slate-500">
+                                        Status reklamacji może zmienić wyłącznie administrator.
+                                    </p>
                                 </div>
                             </div>
                         )}
@@ -195,7 +160,10 @@ function Sidebar({ active, handleLogout }: { active: string; handleLogout: () =>
                 </nav>
             </div>
 
-            <button onClick={handleLogout} className="w-full rounded-2xl bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-red-700">
+            <button
+                onClick={handleLogout}
+                className="w-full rounded-2xl bg-red-600 px-4 py-3 text-sm font-semibold text-white hover:bg-red-700"
+            >
                 Wyloguj się
             </button>
         </aside>
@@ -206,8 +174,11 @@ function MenuItem({ label, href, active = false }: { label: string; href: string
     return (
         <button
             onClick={() => (window.location.href = href)}
-            className={`block w-full rounded-2xl px-4 py-3 text-left ${active ? "bg-white/10 font-medium text-white" : "text-slate-300 hover:bg-white/5"
-                }`}
+            className={`block w-full rounded-2xl px-4 py-3 text-left ${
+                active
+                    ? "bg-white/10 font-medium text-white"
+                    : "text-slate-300 hover:bg-white/5"
+            }`}
         >
             {label}
         </button>
@@ -226,7 +197,9 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Info({ label, value }: { label: string; value: string }) {
     return (
         <div className="rounded-2xl bg-slate-50 p-4">
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                {label}
+            </div>
             <div className="mt-1 font-medium text-slate-900">{value}</div>
         </div>
     );

@@ -14,12 +14,6 @@ export default function ProductsPage() {
     const [items, setItems] = useState<Product[]>([]);
     const [search, setSearch] = useState("");
     const [error, setError] = useState("");
-    const [message, setMessage] = useState("");
-
-    const [name, setName] = useState("");
-    const [category, setCategory] = useState("warzywo");
-    const [unit, setUnit] = useState("kg");
-    const [price, setPrice] = useState("");
 
     async function handleLogout() {
         await fetch("/api/php/logout.php", {
@@ -50,46 +44,6 @@ export default function ProductsPage() {
         }
     }
 
-    async function addProduct(e: React.FormEvent) {
-        e.preventDefault();
-        setError("");
-        setMessage("");
-
-        try {
-            const res = await fetch("/api/php/product_add.php", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify({
-                    name,
-                    category,
-                    unit,
-                    price,
-                }),
-            });
-
-            const text = await res.text();
-            const json = JSON.parse(text.trim().replace(/^\uFEFF/, ""));
-
-            if (!res.ok || !json.success) {
-                setError(json.message || "Nie udało się dodać produktu");
-                return;
-            }
-
-            setMessage("Produkt został dodany");
-            setName("");
-            setCategory("warzywo");
-            setUnit("kg");
-            setPrice("");
-
-            await loadProducts();
-        } catch {
-            setError("Błąd połączenia z backendem");
-        }
-    }
-
     const filtered = useMemo(() => {
         const q = search.toLowerCase();
 
@@ -106,51 +60,71 @@ export default function ProductsPage() {
     }, []);
 
     return (
-        <main className="min-h-screen bg-slate-100">
-            <div className="flex min-h-screen">
-                <aside className="hidden w-72 flex-col justify-between bg-slate-950 px-6 py-8 text-white lg:flex">
+        <main className="min-h-screen min-w-0 w-full bg-slate-100">
+            <div className="flex min-h-screen min-w-0 w-full">
+                <aside className="hidden w-72 shrink-0 flex-col justify-between bg-slate-950 px-6 py-8 text-white lg:flex">
                     <div>
                         <div className="mb-10 flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-600 text-xl">
                                 🥬
                             </div>
+
                             <div>
-                                <div className="text-sm text-slate-400">Panel pracownika</div>
-                                <div className="text-lg font-bold">Hurtownia</div>
+                                <div className="text-sm text-slate-400">
+                                    Panel pracownika
+                                </div>
+
+                                <div className="text-lg font-bold">
+                                    Hurtownia
+                                </div>
                             </div>
                         </div>
 
                         <nav className="space-y-2">
                             <button
-                                onClick={() => (window.location.href = "/dashboard/pracownik")}
+                                onClick={() =>
+                                    (window.location.href = "/dashboard/pracownik")
+                                }
                                 className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
                             >
                                 Dashboard
                             </button>
 
                             <button
-                                onClick={() => (window.location.href = "/dashboard/pracownik/reklamacje")}
+                                onClick={() =>
+                                    (window.location.href =
+                                        "/dashboard/pracownik/reklamacje")
+                                }
                                 className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
                             >
                                 Reklamacje
                             </button>
 
                             <button
-                                onClick={() => (window.location.href = "/dashboard/pracownik/straty")}
+                                onClick={() =>
+                                    (window.location.href =
+                                        "/dashboard/pracownik/straty")
+                                }
                                 className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
                             >
                                 Straty
                             </button>
 
                             <button
-                                onClick={() => (window.location.href = "/dashboard/pracownik/produkty")}
+                                onClick={() =>
+                                    (window.location.href =
+                                        "/dashboard/pracownik/produkty")
+                                }
                                 className="block w-full rounded-2xl bg-white/10 px-4 py-3 text-left font-medium"
                             >
                                 Produkty
                             </button>
 
                             <button
-                                onClick={() => (window.location.href = "/dashboard/pracownik/profil")}
+                                onClick={() =>
+                                    (window.location.href =
+                                        "/dashboard/pracownik/profil")
+                                }
                                 className="block w-full rounded-2xl px-4 py-3 text-left text-slate-300 hover:bg-white/5"
                             >
                                 Profil
@@ -166,147 +140,98 @@ export default function ProductsPage() {
                     </button>
                 </aside>
 
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                     <header className="border-b border-slate-200 bg-white">
-                        <div className="mx-auto max-w-7xl px-6 py-5 lg:px-10">
+                        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10">
                             <p className="text-sm font-semibold uppercase tracking-wider text-green-700">
                                 Produkty
                             </p>
-                            <h1 className="mt-1 text-3xl font-black text-slate-900">
+
+                            <h1 className="mt-1 break-words text-2xl font-black text-slate-900 sm:text-3xl">
                                 Lista produktów
                             </h1>
-                            <p className="mt-2 text-slate-500">
-                                Przeglądanie, wyszukiwanie i dodawanie produktów.
+
+                            <p className="mt-2 text-sm text-slate-500 sm:text-base">
+                                Przeglądanie i wyszukiwanie produktów.
                             </p>
                         </div>
                     </header>
 
-                    <section className="mx-auto max-w-7xl px-6 py-8 lg:px-10">
-                        <div className="grid gap-6 xl:grid-cols-[420px_1fr]">
-                            <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-                                <h2 className="text-xl font-bold text-slate-900">
-                                    Dodaj produkt
-                                </h2>
-                                <p className="mt-2 text-sm text-slate-500">
-                                    Uzupełnij dane produktu i zapisz go w bazie.
-                                </p>
+                    <section className="mx-auto w-full min-w-0 max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
 
-                                <form onSubmit={addProduct} className="mt-6 space-y-4">
-                                    <div>
-                                        <label className="mb-2 block text-sm font-bold text-slate-700">
-                                            Nazwa
-                                        </label>
-                                        <input
-                                            value={name}
-                                            onChange={(e) => setName(e.target.value)}
-                                            required
-                                            placeholder="np. Marchew"
-                                            className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                        />
-                                    </div>
+                        <div className="mb-6 break-words rounded-2xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800">
+                            Dodawanie, edycja i usuwanie produktów są dostępne
+                            wyłącznie dla administratora.
+                        </div>
 
-                                    <div>
-                                        <label className="mb-2 block text-sm font-bold text-slate-700">
-                                            Kategoria
-                                        </label>
-                                        <select
-                                            value={category}
-                                            onChange={(e) => setCategory(e.target.value)}
-                                            className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                        >
-                                            <option value="warzywo">warzywo</option>
-                                            <option value="owoc">owoc</option>
-                                        </select>
-                                    </div>
+                        <div className="mb-6 min-w-0 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
+                            <input
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Szukaj po nazwie, kategorii, jednostce lub cenie..."
+                                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
+                            />
+                        </div>
 
-                                    <div>
-                                        <label className="mb-2 block text-sm font-bold text-slate-700">
-                                            Jednostka
-                                        </label>
-                                        <select
-                                            value={unit}
-                                            onChange={(e) => setUnit(e.target.value)}
-                                            className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                        >
-                                            <option value="kg">kg</option>
-                                            <option value="szt">szt</option>
-                                        </select>
-                                    </div>
-
-                                    <div>
-                                        <label className="mb-2 block text-sm font-bold text-slate-700">
-                                            Cena
-                                        </label>
-                                        <input
-                                            value={price}
-                                            onChange={(e) => setPrice(e.target.value)}
-                                            required
-                                            type="number"
-                                            step="0.01"
-                                            min="0"
-                                            placeholder="np. 2.50"
-                                            className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                        />
-                                    </div>
-
-                                    {message && (
-                                        <div className="rounded-xl bg-green-50 p-4 text-green-700">
-                                            {message}
-                                        </div>
-                                    )}
-
-                                    {error && (
-                                        <div className="rounded-xl bg-red-50 p-4 text-red-700">
-                                            {error}
-                                        </div>
-                                    )}
-
-                                    <button className="w-full rounded-xl bg-green-700 py-3 font-semibold text-white hover:bg-green-800">
-                                        Dodaj produkt
-                                    </button>
-                                </form>
+                        {error && (
+                            <div className="mb-6 break-words rounded-xl bg-red-50 p-4 text-red-700">
+                                {error}
                             </div>
+                        )}
 
-                            <div>
-                                <div className="mb-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-                                    <input
-                                        value={search}
-                                        onChange={(e) => setSearch(e.target.value)}
-                                        placeholder="Szukaj po nazwie, kategorii, jednostce lub cenie..."
-                                        className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
-                                    />
-                                </div>
+                        <p className="mb-3 text-xs leading-5 text-slate-500 lg:hidden">
+                            Przesuń tabelę w bok, aby zobaczyć wszystkie dane
+                            dotyczące produktów.
+                        </p>
 
-                                <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
-                                    <table className="w-full text-left">
-                                        <thead className="bg-slate-50 text-sm uppercase text-slate-500">
-                                            <tr>
-                                                <th className="p-4">Nazwa</th>
-                                                <th className="p-4">Kategoria</th>
-                                                <th className="p-4">Jednostka</th>
-                                                <th className="p-4">Cena</th>
+                        <div className="w-full min-w-0 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+                            <div className="w-full overflow-x-auto">
+                                <table className="w-full min-w-[500px] text-left text-sm sm:text-base">
+                                    <thead className="bg-slate-50 text-sm uppercase text-slate-500">
+                                        <tr>
+                                            <th className="p-4">Nazwa</th>
+                                            <th className="p-4">Kategoria</th>
+                                            <th className="p-4">Jednostka</th>
+                                            <th className="p-4">Cena</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {filtered.map((item) => (
+                                            <tr
+                                                key={item.id}
+                                                className="border-t border-slate-100"
+                                            >
+                                                <td className="p-4 font-semibold">
+                                                    {item.name}
+                                                </td>
+
+                                                <td className="p-4">
+                                                    {item.category}
+                                                </td>
+
+                                                <td className="whitespace-nowrap p-4">
+                                                    {item.unit}
+                                                </td>
+
+                                                <td className="whitespace-nowrap p-4">
+                                                    {item.price} zł
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            {filtered.map((item) => (
-                                                <tr key={item.id} className="border-t border-slate-100">
-                                                    <td className="p-4 font-semibold">{item.name}</td>
-                                                    <td className="p-4">{item.category}</td>
-                                                    <td className="p-4">{item.unit}</td>
-                                                    <td className="p-4">{item.price} zł</td>
-                                                </tr>
-                                            ))}
+                                        ))}
 
-                                            {filtered.length === 0 && (
-                                                <tr>
-                                                    <td colSpan={4} className="p-6 text-slate-500">
-                                                        Brak produktów do wyświetlenia.
-                                                    </td>
-                                                </tr>
-                                            )}
-                                        </tbody>
-                                    </table>
-                                </div>
+                                        {filtered.length === 0 && (
+                                            <tr>
+                                                <td
+                                                    colSpan={4}
+                                                    className="p-6 text-slate-500"
+                                                >
+                                                    Brak produktów do wyświetlenia.
+                                                </td>
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </section>

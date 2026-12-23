@@ -47,25 +47,30 @@ export default function HomePage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <div className="grid min-h-screen lg:grid-cols-2">
-        <section className="hidden lg:flex flex-col justify-between bg-gradient-to-br from-green-800 via-green-700 to-emerald-700 px-16 py-14 text-white">
+    <main className="min-h-screen w-full bg-slate-100">
+      <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-2">
+
+        <section className="order-2 flex min-w-0 flex-col justify-between bg-gradient-to-br from-green-800 via-green-700 to-emerald-700 px-5 py-8 text-white sm:px-10 lg:order-1 lg:px-16 lg:py-14">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
               <span>🥬</span>
               <span>System operacyjny hurtowni</span>
             </div>
 
-            <h1 className="mt-10 text-6xl font-black leading-tight">
-              Hurtownia <span className="text-lime-300">Warzyw i Owoców</span>
+            <h1 className="mt-6 text-3xl font-black leading-tight sm:text-4xl lg:mt-10 lg:text-6xl">
+              Hurtownia{" "}
+              <span className="text-lime-300">
+                Warzyw i Owoców
+              </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-green-50">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-green-50 lg:text-lg lg:leading-8">
               Panel do obsługi reklamacji, strat magazynowych, produktów,
               klientów i raportów operacyjnych w hurtowni warzywno-owocowej.
             </p>
 
-            <div className="mt-12 grid grid-cols-2 gap-5 max-w-3xl">
+            <div className="mt-8 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:gap-5">
+
               <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
                 <div className="mb-3 text-2xl">📦</div>
                 <h3 className="text-lg font-bold">Reklamacje</h3>
@@ -97,18 +102,20 @@ export default function HomePage() {
                   Szybki podgląd działań i sytuacji operacyjnej hurtowni.
                 </p>
               </div>
+
             </div>
           </div>
 
-          <div className="text-sm text-green-50/90">
+          <div className="mt-10 text-sm text-green-50/90">
             © 2026 Hurtownia Warzywno-Owocowa
           </div>
         </section>
 
-        <section className="flex items-center justify-center px-6 py-10">
-          <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl sm:p-10">
+        <section className="order-1 flex min-w-0 items-center justify-center px-4 py-8 sm:px-6 sm:py-10 lg:order-2">
+          <div className="w-full min-w-0 max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-xl sm:p-10">
+
             <div className="mb-8">
-              <h2 className="text-4xl font-black text-slate-900">
+              <h2 className="text-3xl font-black text-slate-900 sm:text-4xl">
                 Logowanie do systemu
               </h2>
               <p className="mt-3 text-base leading-7 text-slate-500">
@@ -118,51 +125,70 @@ export default function HomePage() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="mb-2 block text-sm font-bold uppercase tracking-wide text-slate-600">
+                <label
+                  htmlFor="username"
+                  className="mb-2 block text-sm font-bold uppercase tracking-wide text-slate-600"
+                >
                   Login
                 </label>
+
                 <input
+                  id="username"
                   type="text"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
+                  className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="np. jkowalski"
+                  autoComplete="username"
                   required
                 />
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-bold uppercase tracking-wide text-slate-600">
+                <label
+                  htmlFor="password"
+                  className="mb-2 block text-sm font-bold uppercase tracking-wide text-slate-600"
+                >
                   Hasło
                 </label>
+
                 <input
+                  id="password"
                   type="password"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
+                  className="w-full min-w-0 rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:border-green-600 focus:ring-4 focus:ring-green-100"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Wpisz hasło"
-                  required 
+                  autoComplete="current-password"
+                  required
                 />
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="break-words rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
-              <button className="w-full rounded-xl bg-green-700 py-3.5 text-base font-semibold text-white transition hover:bg-green-800">
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-green-700 py-3.5 text-base font-semibold text-white transition hover:bg-green-800"
+              >
                 Zaloguj się
               </button>
             </form>
 
             <div className="mt-6 rounded-2xl bg-slate-50 px-4 py-4 text-sm text-slate-600">
-              <div className="font-semibold text-slate-800">Konto testowe</div>
+              <div className="font-semibold text-slate-800">
+                Konto testowe
+              </div>
               <div className="mt-2">jkowalski / test123</div>
             </div>
+
           </div>
         </section>
+
       </div>
     </main>
   );
-}
+} 

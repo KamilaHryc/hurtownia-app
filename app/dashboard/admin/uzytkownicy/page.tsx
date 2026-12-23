@@ -1,4 +1,5 @@
-﻿"use client";
+﻿
+"use client";
 
 import { useEffect, useMemo, useState } from "react";
 
@@ -25,6 +26,7 @@ export default function AdminUsersPage() {
         await fetch("/api/php/logout.php", {
             credentials: "include",
         });
+
         window.location.href = "/";
     }
 
@@ -152,28 +154,54 @@ export default function AdminUsersPage() {
     }, []);
 
     return (
-        <main className="min-h-screen bg-slate-100">
-            <div className="flex min-h-screen">
-                <aside className="hidden w-72 flex-col justify-between bg-slate-950 px-6 py-8 text-white lg:flex">
+        <main className="min-h-screen min-w-0 w-full bg-slate-100">
+            <div className="flex min-h-screen min-w-0 w-full">
+                <aside className="hidden w-72 shrink-0 flex-col justify-between bg-slate-950 px-6 py-8 text-white lg:flex">
                     <div>
                         <div className="mb-10 flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-600 text-xl">
                                 🥬
                             </div>
                             <div>
-                                <div className="text-sm text-slate-400">Panel admina</div>
-                                <div className="text-lg font-bold">Hurtownia</div>
+                                <div className="text-sm text-slate-400">
+                                    Panel admina
+                                </div>
+                                <div className="text-lg font-bold">
+                                    Hurtownia
+                                </div>
                             </div>
                         </div>
 
                         <nav className="space-y-2">
-                            <MenuItem label="Dashboard" href="/dashboard/admin" />
-                            <MenuItem label="Użytkownicy" href="/dashboard/admin/uzytkownicy" active />
-                            <MenuItem label="Klienci" href="/dashboard/admin/klienci" />
-                            <MenuItem label="Produkty" href="/dashboard/admin/produkty" />
-                            <MenuItem label="Reklamacje" href="/dashboard/admin/reklamacje" />
-                            <MenuItem label="Straty" href="/dashboard/admin/straty" />
-                            <MenuItem label="Profil" href="/dashboard/admin/profil" />
+                            <MenuItem
+                                label="Dashboard"
+                                href="/dashboard/admin"
+                            />
+                            <MenuItem
+                                label="Użytkownicy"
+                                href="/dashboard/admin/uzytkownicy"
+                                active
+                            />
+                            <MenuItem
+                                label="Klienci"
+                                href="/dashboard/admin/klienci"
+                            />
+                            <MenuItem
+                                label="Produkty"
+                                href="/dashboard/admin/produkty"
+                            />
+                            <MenuItem
+                                label="Reklamacje"
+                                href="/dashboard/admin/reklamacje"
+                            />
+                            <MenuItem
+                                label="Straty"
+                                href="/dashboard/admin/straty"
+                            />
+                            <MenuItem
+                                label="Profil"
+                                href="/dashboard/admin/profil"
+                            />
                         </nav>
                     </div>
 
@@ -185,54 +213,63 @@ export default function AdminUsersPage() {
                     </button>
                 </aside>
 
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                     <header className="border-b border-slate-200 bg-white">
-                        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-                            <div>
+                        <div className="mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
+                            <div className="min-w-0">
                                 <p className="text-sm font-semibold uppercase tracking-wider text-green-700">
                                     Użytkownicy
                                 </p>
-                                <h1 className="mt-1 text-3xl font-black text-slate-900">
+
+                                <h1 className="mt-1 break-words text-2xl font-black text-slate-900 sm:text-3xl">
                                     Zarządzanie użytkownikami
                                 </h1>
-                                <p className="mt-2 text-slate-500">
+
+                                <p className="mt-2 text-sm text-slate-500 sm:text-base">
                                     Dodawanie, edycja, usuwanie, reset hasła i wyszukiwanie.
                                 </p>
                             </div>
 
                             <button
-                                onClick={() => (window.location.href = "/dashboard/admin/uzytkownicy/dodaj")}
-                                className="rounded-2xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800"
+                                onClick={() =>
+                                    (window.location.href =
+                                        "/dashboard/admin/uzytkownicy/dodaj")
+                                }
+                                className="w-full shrink-0 rounded-2xl bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800 sm:w-auto"
                             >
                                 Dodaj użytkownika
                             </button>
                         </div>
                     </header>
 
-                    <section className="mx-auto max-w-7xl px-6 py-8 lg:px-10">
-                        <div className="mb-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+                    <section className="mx-auto min-w-0 max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+                        <div className="mb-6 min-w-0 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5">
                             <input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Szukaj po loginie, imieniu, nazwisku, emailu lub roli..."
-                                className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
+                                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
                             />
                         </div>
 
                         {message && (
-                            <div className="mb-6 rounded-xl bg-green-50 p-4 text-green-700">
+                            <div className="mb-6 break-words rounded-xl bg-green-50 p-4 text-green-700">
                                 {message}
                             </div>
                         )}
 
                         {error && (
-                            <div className="mb-6 rounded-xl bg-red-50 p-4 text-red-700">
+                            <div className="mb-6 break-words rounded-xl bg-red-50 p-4 text-red-700">
                                 {error}
                             </div>
                         )}
 
-                        <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
-                            <table className="w-full text-left">
+                        <p className="mb-3 text-xs text-slate-500 sm:hidden">
+                            Przesuń tabelę w bok, aby zobaczyć wszystkie dane i dostępne akcje.
+                        </p>
+
+                        <div className="w-full min-w-0 overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+                            <table className="w-full min-w-[850px] text-left">
                                 <thead className="bg-slate-50 text-sm uppercase text-slate-500">
                                     <tr>
                                         <th className="p-4">ID</th>
@@ -246,35 +283,53 @@ export default function AdminUsersPage() {
 
                                 <tbody>
                                     {filtered.map((user) => (
-                                        <tr key={user.id} className="border-t border-slate-100">
-                                            <td className="p-4 font-semibold">#{user.id}</td>
-                                            <td className="p-4">{user.username}</td>
+                                        <tr
+                                            key={user.id}
+                                            className="border-t border-slate-100"
+                                        >
+                                            <td className="p-4 font-semibold">
+                                                #{user.id}
+                                            </td>
+
+                                            <td className="p-4">
+                                                {user.username}
+                                            </td>
+
                                             <td className="p-4">
                                                 {user.first_name} {user.last_name}
                                             </td>
-                                            <td className="p-4">{user.email}</td>
+
                                             <td className="p-4">
-                                                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                                                    {Number(user.role) === 1 ? "pracownik" : "admin"}
+                                                {user.email}
+                                            </td>
+
+                                            <td className="p-4">
+                                                <span className="whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                                                    {Number(user.role) === 1
+                                                        ? "pracownik"
+                                                        : "admin"}
                                                 </span>
                                             </td>
+
                                             <td className="p-4">
                                                 <div className="flex justify-end gap-2">
                                                     <button
                                                         onClick={() => setEditing(user)}
-                                                        className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+                                                        className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
                                                     >
                                                         Edytuj
                                                     </button>
+
                                                     <button
                                                         onClick={() => setResetUser(user)}
-                                                        className="rounded-xl bg-yellow-50 px-3 py-2 text-sm font-medium text-yellow-700 hover:bg-yellow-100"
+                                                        className="whitespace-nowrap rounded-xl bg-yellow-50 px-3 py-2 text-sm font-medium text-yellow-700 hover:bg-yellow-100"
                                                     >
                                                         Reset hasła
                                                     </button>
+
                                                     <button
                                                         onClick={() => deleteUser(user)}
-                                                        className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100"
+                                                        className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100"
                                                     >
                                                         Usuń
                                                     </button>
@@ -285,7 +340,10 @@ export default function AdminUsersPage() {
 
                                     {filtered.length === 0 && (
                                         <tr>
-                                            <td colSpan={6} className="p-6 text-slate-500">
+                                            <td
+                                                colSpan={6}
+                                                className="p-6 text-slate-500"
+                                            >
                                                 Brak użytkowników do wyświetlenia.
                                             </td>
                                         </tr>
@@ -298,36 +356,56 @@ export default function AdminUsersPage() {
             </div>
 
             {editing && (
-                <Modal title={`Edytuj użytkownika: ${editing.username}`} onClose={() => setEditing(null)}>
+                <Modal
+                    title={`Edytuj użytkownika: ${editing.username}`}
+                    onClose={() => setEditing(null)}
+                >
                     <form onSubmit={updateUser} className="space-y-4">
                         <Input
                             label="Login"
                             value={editing.username}
-                            onChange={(value) => setEditing({ ...editing, username: value })}
+                            onChange={(value) =>
+                                setEditing({ ...editing, username: value })
+                            }
                         />
+
                         <Input
                             label="Imię"
                             value={editing.first_name}
-                            onChange={(value) => setEditing({ ...editing, first_name: value })}
+                            onChange={(value) =>
+                                setEditing({ ...editing, first_name: value })
+                            }
                         />
+
                         <Input
                             label="Nazwisko"
                             value={editing.last_name}
-                            onChange={(value) => setEditing({ ...editing, last_name: value })}
+                            onChange={(value) =>
+                                setEditing({ ...editing, last_name: value })
+                            }
                         />
+
                         <Input
                             label="E-mail"
                             type="email"
                             value={editing.email}
-                            onChange={(value) => setEditing({ ...editing, email: value })}
+                            onChange={(value) =>
+                                setEditing({ ...editing, email: value })
+                            }
                         />
 
                         <div>
-                            <label className="mb-2 block text-sm font-bold text-slate-700">Rola</label>
+                            <label className="mb-2 block text-sm font-bold text-slate-700">
+                                Rola
+                            </label>
+
                             <select
                                 value={editing.role}
                                 onChange={(e) =>
-                                    setEditing({ ...editing, role: Number(e.target.value) })
+                                    setEditing({
+                                        ...editing,
+                                        role: Number(e.target.value),
+                                    })
                                 }
                                 className="w-full rounded-xl border border-slate-300 p-3"
                             >
@@ -344,7 +422,10 @@ export default function AdminUsersPage() {
             )}
 
             {resetUser && (
-                <Modal title={`Reset hasła: ${resetUser.username}`} onClose={() => setResetUser(null)}>
+                <Modal
+                    title={`Reset hasła: ${resetUser.username}`}
+                    onClose={() => setResetUser(null)}
+                >
                     <form onSubmit={resetPassword} className="space-y-4">
                         <Input
                             label="Nowe hasło"
@@ -375,8 +456,11 @@ function MenuItem({
     return (
         <button
             onClick={() => (window.location.href = href)}
-            className={`block w-full rounded-2xl px-4 py-3 text-left ${active ? "bg-white/10 font-medium text-white" : "text-slate-300 hover:bg-white/5"
-                }`}
+            className={`block w-full rounded-2xl px-4 py-3 text-left ${
+                active
+                    ? "bg-white/10 font-medium text-white"
+                    : "text-slate-300 hover:bg-white/5"
+            }`}
         >
             {label}
         </button>
@@ -396,13 +480,16 @@ function Input({
 }) {
     return (
         <div>
-            <label className="mb-2 block text-sm font-bold text-slate-700">{label}</label>
+            <label className="mb-2 block text-sm font-bold text-slate-700">
+                {label}
+            </label>
+
             <input
                 value={value}
                 type={type}
                 onChange={(e) => onChange(e.target.value)}
                 required
-                className="w-full rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
+                className="w-full min-w-0 rounded-xl border border-slate-300 p-3 outline-none focus:border-green-600 focus:ring-4 focus:ring-green-100"
             />
         </div>
     );
@@ -418,13 +505,16 @@ function Modal({
     onClose: () => void;
 }) {
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-6">
-            <div className="w-full max-w-xl rounded-3xl bg-white p-8 shadow-2xl">
-                <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-2xl font-black text-slate-900">{title}</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-6">
+            <div className="max-h-[90dvh] w-full min-w-0 max-w-xl overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:p-8">
+                <div className="mb-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 className="min-w-0 break-words text-xl font-black text-slate-900 sm:text-2xl">
+                        {title}
+                    </h2>
+
                     <button
                         onClick={onClose}
-                        className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200"
+                        className="shrink-0 rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200"
                     >
                         Zamknij
                     </button>
